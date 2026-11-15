@@ -248,7 +248,6 @@
         <project-info.plugin>3.9.0</project-info.plugin>
         <release.plugin>3.3.1</release.plugin>
         <resources.plugin>3.5.0</resources.plugin>
-        <rewrite.plugin>6.46.1</rewrite.plugin>
         <smartsprites.plugin>2.5.0</smartsprites.plugin>
         <scm-publish.plugin>3.3.0</scm-publish.plugin>
         <site.plugin>3.22.0</site.plugin>
@@ -396,6 +395,15 @@
                                 </indent>
                             </format>
                         </formats>
+                        <java>
+                            <includes>
+                                <include>**/*.java</include>
+                            </includes>
+                            <expandWildcardImports />
+                            <removeUnusedImports />
+                            <trimTrailingWhitespace />
+                            <endWithNewline />
+                        </java>
                     </configuration>
                 </plugin>
 
@@ -1448,20 +1456,6 @@
                     <version>${joinfaces.plugin}</version>
                 </plugin>
 
-                <!-- OpenRewrite Maven Plugins -->
-                <plugin>
-                    <groupId>org.openrewrite.maven</groupId>
-                    <artifactId>rewrite-maven-plugin</artifactId>
-                    <version>${rewrite.plugin}</version>
-                    <dependencies>
-                        <dependency>
-                            <groupId>com.github.ben-manes.caffeine</groupId>
-                            <artifactId>caffeine</artifactId>
-                            <version>${caffeine.version}</version>
-                        </dependency>
-                    </dependencies>
-                </plugin>
-
                 <!-- Owasp Provided Plugins -->
                 <plugin>
                     <groupId>org.owasp</groupId>
@@ -1927,21 +1921,6 @@
                                                 </execute>
                                             </action>
                                         </pluginExecution>
-
-                                        <!-- rewrite m2e in plugin missing, we will process -->
-                                        <pluginExecution>
-                                            <pluginExecutionFilter>
-                                                <groupId>org.openrewrite.maven</groupId>
-                                                <artifactId>rewrite-maven-plugin</artifactId>
-                                                <versionRange>[${rewrite.plugin},)</versionRange>
-                                                <goals>
-                                                    <goal>run</goal>
-                                                </goals>
-                                            </pluginExecutionFilter>
-                                            <action>
-                                                <ignore />
-                                            </action>
-                                        </pluginExecution>
                                     </pluginExecutions>
                                 </lifecycleMappingMetadata>
                             </configuration>
@@ -1979,23 +1958,6 @@
                                 <goals>
                                     <goal>sort</goal>
                                 </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.openrewrite.maven</groupId>
-                        <artifactId>rewrite-maven-plugin</artifactId>
-                        <configuration>
-                            <activeRecipes>
-                                <activeRecipe>org.openrewrite.java.RemoveUnusedImports</activeRecipe>
-                            </activeRecipes>
-                        </configuration>
-                        <executions>
-                            <execution>
-                                <goals>
-                                    <goal>run</goal>
-                                </goals>
-                                <phase>process-sources</phase>
                             </execution>
                         </executions>
                     </plugin>
@@ -2162,44 +2124,6 @@
                                     <goal>publish-scm</goal>
                                 </goals>
                                 <phase>site-deploy</phase>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
-        </profile>
-
-        <profile>
-            <id>rewrite-junit</id>
-            <build>
-                <plugins>
-                    <plugin>
-                        <groupId>org.openrewrite.maven</groupId>
-                        <artifactId>rewrite-maven-plugin</artifactId>
-                        <configuration>
-                            <activeRecipes>
-                                <activeRecipe>org.openrewrite.java.testing.cleanup.BestPractices</activeRecipe>
-                                <activeRecipe>org.openrewrite.java.testing.hamcrest.MigrateHamcrestToAssertJ</activeRecipe>
-                                <activeRecipe>org.openrewrite.java.testing.jmockit.JMockitToMockito</activeRecipe>
-                                <activeRecipe>org.openrewrite.java.testing.mockito.ReplacePowerMockito</activeRecipe>
-                                <activeRecipe>org.openrewrite.java.testing.junit5.JUnit5BestPractices</activeRecipe>
-                                <activeRecipe>org.openrewrite.java.testing.mockito.MockitoBestPractices</activeRecipe>
-                                <activeRecipe>org.openrewrite.java.RemoveUnusedImports</activeRecipe>
-                            </activeRecipes>
-                        </configuration>
-                        <dependencies>
-                            <dependency>
-                                <groupId>org.openrewrite.recipe</groupId>
-                                <artifactId>rewrite-testing-frameworks</artifactId>
-                                <version>3.44.0</version>
-                            </dependency>
-                        </dependencies>
-                        <executions>
-                            <execution>
-                                <goals>
-                                    <goal>run</goal>
-                                </goals>
-                                <phase>process-sources</phase>
                             </execution>
                         </executions>
                     </plugin>
