@@ -1112,6 +1112,10 @@
                         <release>${javadoc.java.release.version}</release>
                         <show>private</show>
                         <source>${javadoc.java.release.version}</source>
+                        <sourceFileExcludes>
+                            <!-- Known maven class that is auto generated and won't have javadocs unless they fix that. -->
+                            <sourceFileExclude>**/HelpMojo.java</sourceFileExclude>
+                        </sourceFileExcludes>
                     </configuration>
                 </plugin>
                 <plugin>
