@@ -1521,7 +1521,7 @@
                 <plugin>
                     <groupId>se.vandmo</groupId>
                     <artifactId>dependency-lock-maven-plugin</artifactId>
-                    <version>1.4.0</version>
+                    <version>${dependency-lock.plugin}</version>
                 </plugin>
             </plugins>
         </pluginManagement>
