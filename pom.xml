@@ -963,6 +963,11 @@
                                 </excludes>
                             </bannedDependencies>
 
+                            <banDuplicateClasses>
+                                <findAllDuplicates>true</findAllDuplicates>
+                                <ignoreWhenIdentical>false</ignoreWhenIdentical>
+                            </banDuplicateClasses>
+
                             <banDuplicatePomDependencyVersions />
 
                             <!-- Ensure clean tree -->
