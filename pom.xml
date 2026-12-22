@@ -938,6 +938,17 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-dependency-plugin</artifactId>
                     <version>${dependency.plugin}</version>
+                    <configuration>
+                        <ignoredDependencies>
+                            <ignoredDependency>org.checkerframework:checker-qual</ignoredDependency>
+                            <ignoredDependency>com.google.errorprone:error_prone_annotations</ignoredDependency>
+                            <ignoredDependency>com.google.j2objc:j2objc-annotations</ignoredDependency>
+                            <ignoredDependency>org.jspecify:jspecify</ignoredDependency>
+                            <ignoredDependency>org.projectlombok:lombok</ignoredDependency>
+                            <ignoredDependency>org.gaul:modernizer-maven-annotations</ignoredDependency>
+                            <ignoredDependency>com.github.spotbugs:spotbugs-annotations</ignoredDependency>
+                        </ignoredDependencies>
+                    </configuration>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
