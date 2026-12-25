@@ -1418,6 +1418,20 @@
                                 <X-Compile-Release-JDK>${maven.compiler.release}</X-Compile-Release-JDK>
                             </manifestEntries>
                         </archive>
+                        <webResources>
+                            <webResource>
+                                <targetPath>META-INF</targetPath>
+                                <filtering>false</filtering>
+                                <directory>${maven.multiModuleProjectDirectory}</directory>
+                                <includes>
+                                    <include>LICENSE*</include>
+                                    <include>NOTICE*</include>
+                                </includes>
+                                <excludes>
+                                    <exclude>LICENSE_HEADER</exclude>
+                                </excludes>
+                            </webResource>
+                        </webResources>
                     </configuration>
                 </plugin>
                 <plugin>
