@@ -1269,6 +1269,55 @@
                         <!-- Defaults to source, use resources as this is a resource -->
                         <propertiesEncoding>${project.build.resourceEncoding}</propertiesEncoding>
                     </configuration>
+                    <!-- Ensure license data copied for javadocs -->
+                    <executions>
+                        <execution>
+                            <id>copy-javadoc-legal-files</id>
+                            <goals>
+                                <goal>copy-resources</goal>
+                            </goals>
+                            <phase>prepare-package</phase>
+                            <configuration>
+                                <outputDirectory>${project.build.directory}/reports/apidocs/META-INF</outputDirectory>
+                                <resources>
+                                    <resource>
+                                        <filtering>false</filtering>
+                                        <directory>${maven.multiModuleProjectDirectory}</directory>
+                                        <includes>
+                                            <include>LICENSE*</include>
+                                            <include>NOTICE*</include>
+                                        </includes>
+                                        <excludes>
+                                            <exclude>LICENSE_HEADER</exclude>
+                                        </excludes>
+                                    </resource>
+                                </resources>
+                            </configuration>
+                        </execution>
+                        <execution>
+                            <id>copy-test-javadoc-legal-files</id>
+                            <goals>
+                                <goal>copy-resources</goal>
+                            </goals>
+                            <phase>prepare-package</phase>
+                            <configuration>
+                                <outputDirectory>${project.build.directory}/reports/testapidocs/META-INF</outputDirectory>
+                                <resources>
+                                    <resource>
+                                        <filtering>false</filtering>
+                                        <directory>${maven.multiModuleProjectDirectory}</directory>
+                                        <includes>
+                                            <include>LICENSE*</include>
+                                            <include>NOTICE*</include>
+                                        </includes>
+                                        <excludes>
+                                            <exclude>LICENSE_HEADER</exclude>
+                                        </excludes>
+                                    </resource>
+                                </resources>
+                            </configuration>
+                        </execution>
+                    </executions>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
