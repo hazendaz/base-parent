@@ -353,6 +353,25 @@
     </repositories>
 
     <build>
+        <!-- Include any LICENSE or NOTICE files -->
+        <resources>
+            <resource>
+                <directory>${project.basedir}/src/main/resources</directory>
+            </resource>
+            <resource>
+                <targetPath>META-INF</targetPath>
+                <filtering>false</filtering>
+                <directory>${maven.multiModuleProjectDirectory}</directory>
+                <includes>
+                    <include>LICENSE*</include>
+                    <include>NOTICE*</include>
+                </includes>
+                <excludes>
+                    <exclude>LICENSE_HEADER</exclude>
+                </excludes>
+            </resource>
+        </resources>
+
         <pluginManagement>
             <plugins>
                 <!-- Diff Plug Maven Plugins -->
