@@ -371,6 +371,23 @@
                 </excludes>
             </resource>
         </resources>
+        <testResources>
+            <testResource>
+                <directory>${project.basedir}/src/test/resources</directory>
+            </testResource>
+            <testResource>
+                <targetPath>META-INF</targetPath>
+                <filtering>false</filtering>
+                <directory>${maven.multiModuleProjectDirectory}</directory>
+                <includes>
+                    <include>LICENSE*</include>
+                    <include>NOTICE*</include>
+                </includes>
+                <excludes>
+                    <exclude>LICENSE_HEADER</exclude>
+                </excludes>
+            </testResource>
+        </testResources>
 
         <pluginManagement>
             <plugins>
