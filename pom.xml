@@ -274,7 +274,7 @@
         <asm.version>9.11.1</asm.version>
         <build-tools.version>1.6.0</build-tools.version>
         <checkstyle.version>14.5.0</checkstyle.version>
-        <extra-enforcer-rules.version>1.14.0</extra-enforcer-rules.version>
+        <extra-enforcer-rules.version>1.15.0</extra-enforcer-rules.version>
         <fluido.version note="Make sure to update in site.xml">2.1.0</fluido.version>
         <groovy.version>6.0.1</groovy.version>
         <htmlcompressor.version>2.4.1</htmlcompressor.version>
@@ -1022,7 +1022,7 @@
                             <!-- Ensure clean tree -->
                             <dependencyConvergence />
 
-                            <enforceBytecodeVersion implementation="org.apache.maven.enforcer.rules.dependency.EnforceBytecodeVersion">
+                            <enforceBytecodeVersion>
                                 <maxJdkVersion>${java.version}</maxJdkVersion>
                                 <ignoredScopes>provided,test</ignoredScopes>
                             </enforceBytecodeVersion>
