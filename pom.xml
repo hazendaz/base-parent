@@ -196,6 +196,8 @@
         <spotbugs.version>4.10.5</spotbugs.version>
 
         <!-- Checkstyle -->
+        <!-- TODO Check whether any MyBatis projects rely on two-space indentation before switching to
+             checkstyle-4space.xml to match the default formatter. -->
         <checkstyle.config>checkstyle.xml</checkstyle.config>
 
         <!-- plugin versions -->
