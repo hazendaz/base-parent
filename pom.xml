@@ -1022,7 +1022,7 @@
                             <!-- Ensure clean tree -->
                             <dependencyConvergence />
 
-                            <enforceBytecodeVersion>
+                            <enforceBytecodeVersion implementation="org.apache.maven.enforcer.rules.dependency.EnforceBytecodeVersion">
                                 <maxJdkVersion>${java.version}</maxJdkVersion>
                                 <ignoredScopes>provided,test</ignoredScopes>
                             </enforceBytecodeVersion>
