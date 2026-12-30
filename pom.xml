@@ -194,6 +194,7 @@
         <lombok.version>1.18.48</lombok.version>
         <mapstruct.version>1.7.0</mapstruct.version>
         <modernizer.version>3.5.0</modernizer.version>
+        <nullaway.version>0.14.4</nullaway.version>
         <spotbugs.version>4.10.5</spotbugs.version>
 
         <!-- Checkstyle -->
@@ -340,6 +341,12 @@
             <groupId>org.gaul</groupId>
             <artifactId>modernizer-maven-annotations</artifactId>
             <version>${modernizer.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.uber.nullaway</groupId>
+            <artifactId>nullaway-annotations</artifactId>
+            <version>${nullaway.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -940,14 +947,19 @@
                                 <version>${error-prone.version}</version>
                             </annotationProcessorPath>
                             <annotationProcessorPath>
-                                <groupId>org.projectlombok</groupId>
-                                <artifactId>lombok</artifactId>
-                                <version>${lombok.version}</version>
+                                <groupId>com.uber.nullaway</groupId>
+                                <artifactId>nullaway</artifactId>
+                                <version>${nullaway.version}</version>
                             </annotationProcessorPath>
                             <annotationProcessorPath>
                                 <groupId>org.hibernate.validator</groupId>
                                 <artifactId>hibernate-validator-annotation-processor</artifactId>
                                 <version>${hibernate-validator.version}</version>
+                            </annotationProcessorPath>
+                            <annotationProcessorPath>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                                <version>${lombok.version}</version>
                             </annotationProcessorPath>
                             <annotationProcessorPath>
                                 <groupId>org.projectlombok</groupId>
@@ -2221,15 +2233,21 @@
                                 <type>classpath-processor</type>
                             </dependency>
                             <dependency>
-                                <groupId>org.projectlombok</groupId>
-                                <artifactId>lombok</artifactId>
-                                <version>${lombok.version}</version>
+                                <groupId>com.uber.nullaway</groupId>
+                                <artifactId>nullaway</artifactId>
+                                <version>${nullaway.version}</version>
                                 <type>classpath-processor</type>
                             </dependency>
                             <dependency>
                                 <groupId>org.hibernate.validator</groupId>
                                 <artifactId>hibernate-validator-annotation-processor</artifactId>
                                 <version>${hibernate-validator.version}</version>
+                                <type>classpath-processor</type>
+                            </dependency>
+                            <dependency>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                                <version>${lombok.version}</version>
                                 <type>classpath-processor</type>
                             </dependency>
                             <dependency>
