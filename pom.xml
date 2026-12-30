@@ -192,6 +192,7 @@
         <j2objc.version>3.1</j2objc.version>
         <jspecify.version>1.0.1</jspecify.version>
         <lombok.version>1.18.48</lombok.version>
+        <mapstruct.version>1.7.0</mapstruct.version>
         <modernizer.version>3.5.0</modernizer.version>
         <spotbugs.version>4.10.5</spotbugs.version>
 
@@ -279,6 +280,7 @@
         <groovy.version>6.0.1</groovy.version>
         <htmlcompressor.version>2.4.1</htmlcompressor.version>
         <license-git.version>5.1.2</license-git.version>
+        <lombok-mapstruct-binding.version>0.2.0</lombok-mapstruct-binding.version>
         <pmd.version>7.30.0</pmd.version>
         <restrict-imports-enforcer-rule.version>3.0.2</restrict-imports-enforcer-rule.version>
         <yuicompressor.version>2.4.8</yuicompressor.version>
@@ -326,6 +328,12 @@
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+            <version>${mapstruct.version}</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -940,6 +948,16 @@
                                 <groupId>org.hibernate.validator</groupId>
                                 <artifactId>hibernate-validator-annotation-processor</artifactId>
                                 <version>${hibernate-validator.version}</version>
+                            </annotationProcessorPath>
+                            <annotationProcessorPath>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok-mapstruct-binding</artifactId>
+                                <version>${lombok-mapstruct-binding.version}</version>
+                            </annotationProcessorPath>
+                            <annotationProcessorPath>
+                                <groupId>org.mapstruct</groupId>
+                                <artifactId>mapstruct-processor</artifactId>
+                                <version>${mapstruct.version}</version>
                             </annotationProcessorPath>
                         </annotationProcessorPaths>
 
@@ -2212,6 +2230,18 @@
                                 <groupId>org.hibernate.validator</groupId>
                                 <artifactId>hibernate-validator-annotation-processor</artifactId>
                                 <version>${hibernate-validator.version}</version>
+                                <type>classpath-processor</type>
+                            </dependency>
+                            <dependency>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok-mapstruct-binding</artifactId>
+                                <version>${lombok-mapstruct-binding.version}</version>
+                                <type>classpath-processor</type>
+                            </dependency>
+                            <dependency>
+                                <groupId>org.mapstruct</groupId>
+                                <artifactId>mapstruct-processor</artifactId>
+                                <version>${mapstruct.version}</version>
                                 <type>classpath-processor</type>
                             </dependency>
                         </dependencies>
