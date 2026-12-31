@@ -977,7 +977,7 @@
                             </annotationProcessorPath>
                             <annotationProcessorPath>
                                 <groupId>org.mockito</groupId>
-                                <artifactId>mockito-error-prone</artifactId>
+                                <artifactId>mockito-errorprone</artifactId>
                                 <version>${mockito.version}</version>
                             </annotationProcessorPath>
                         </annotationProcessorPaths>
