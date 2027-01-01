@@ -65,6 +65,26 @@ Run `mvn clean install` against your own project
 
 ## Profiles ##
 
+`checker-framework` - Runs the Checker Framework Nullness Checker during main and test compilation.
+It reports warnings across the project. The profile explicitly registers Lombok, Hibernate Validator,
+MapStruct and the Nullness Checker. Child projects with additional processors must append them to
+`annotationProcessors` as well as supplying their processor paths.
+
+NullAway runs through Error Prone even without this profile. By default it warns in JSpecify
+`@NullMarked` code. To check an entire package tree, set the following child POM property instead.
+
+```xml
+<nullaway.scope>-XepOpt:NullAway:AnnotatedPackages=com.example</nullaway.scope>
+```
+
+NullAway handles field initialization checks for both configurations. It allows fields supplied by
+Inject, Resource, EJB, PersistenceContext, Spring Autowired and Value, Mockito and JMockit
+(`@Mocked`, `@Injectable`, `@Tested`, `@Capturing`). Override `nullaway.injectedFields` with a
+comma-separated list of fully qualified annotations to customize the exemptions.
+Checker Framework suppresses its three uninitialized-field diagnostics globally because it cannot
+filter them by injection annotation. Outside NullAway's scope, missing field initialization therefore
+goes unchecked. Nullable dereferences are still checked.
+
 `checks` - Runs checkstyles, pmd, findbugs, jacoco, and nvd dependency scan.
 
 `compression` - Runs compression against all contained html, css, and javascript.  Requires existence of compression.xml

@@ -294,6 +294,8 @@
 
         <!-- Verification Checks -->
         <error-prone.failOnViolations>-XepAllErrorsAsWarnings</error-prone.failOnViolations>
+        <nullaway.scope>-XepOpt:NullAway:OnlyNullMarked</nullaway.scope>
+        <nullaway.injectedFields>javax.inject.Inject,jakarta.inject.Inject,com.google.inject.Inject,javax.annotation.Resource,jakarta.annotation.Resource,javax.ejb.EJB,jakarta.ejb.EJB,javax.persistence.PersistenceContext,jakarta.persistence.PersistenceContext,org.springframework.beans.factory.annotation.Autowired,org.springframework.beans.factory.annotation.Value,org.mockito.Mock,org.mockito.Spy,org.mockito.Captor,org.mockito.InjectMocks,mockit.Mocked,mockit.Injectable,mockit.Tested,mockit.Capturing</nullaway.injectedFields>
         <error-prone.skipGeneratedCode>-XepDisableWarningsInGeneratedCode -XepExcludedPaths:.*target/generated-sources/.*</error-prone.skipGeneratedCode>
 
         <!-- Hack for single site builds so site:staging works as expected. Do not use with multi module!
@@ -986,7 +988,7 @@
                             <compilerArg>-XDaddTypeAnnotationsToSymbol=true</compilerArg>
                             <compilerArg>-XDcompilePolicy=simple</compilerArg>
                             <compilerArg>--should-stop=ifError=FLOW</compilerArg>
-                            <compilerArg>-Xplugin:ErrorProne ${error-prone.failOnViolations} ${error-prone.skipGeneratedCode}</compilerArg>
+                            <compilerArg>-Xplugin:ErrorProne ${error-prone.failOnViolations} ${error-prone.skipGeneratedCode} -Xep:NullAway:WARN ${nullaway.scope} -XepOpt:NullAway:ExcludedFieldAnnotations=${nullaway.injectedFields}</compilerArg>
 
                             <!-- Error Prone Needs -->
                             <compilerArg>-J--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED</compilerArg>
@@ -1956,6 +1958,41 @@
     </reporting>
 
     <profiles>
+        <profile>
+            <id>checker-framework</id>
+            <build>
+                <pluginManagement>
+                    <plugins>
+                        <plugin>
+                            <groupId>org.apache.maven.plugins</groupId>
+                            <artifactId>maven-compiler-plugin</artifactId>
+                            <configuration>
+                                <annotationProcessorPaths combine.children="append">
+                                    <annotationProcessorPath>
+                                        <groupId>org.checkerframework</groupId>
+                                        <artifactId>checker</artifactId>
+                                        <version>${checker-qual.version}</version>
+                                    </annotationProcessorPath>
+                                </annotationProcessorPaths>
+                                <!-- Explicit processor selection disables service discovery. -->
+                                <annotationProcessors>
+                                    <annotationProcessor>lombok.launch.AnnotationProcessorHider$AnnotationProcessor</annotationProcessor>
+                                    <annotationProcessor>lombok.launch.AnnotationProcessorHider$ClaimingProcessor</annotationProcessor>
+                                    <annotationProcessor>org.hibernate.validator.ap.ConstraintValidationProcessor</annotationProcessor>
+                                    <annotationProcessor>org.mapstruct.ap.MappingProcessor</annotationProcessor>
+                                    <annotationProcessor>org.checkerframework.checker.nullness.NullnessChecker</annotationProcessor>
+                                </annotationProcessors>
+                                <compilerArgs combine.children="append">
+                                    <compilerArg>-Awarns</compilerArg>
+                                    <!-- NullAway handles field initialization because it recognizes injection annotations. -->
+                                    <compilerArg>-AsuppressWarnings=initialization.field.uninitialized,initialization.fields.uninitialized,initialization.static.field.uninitialized</compilerArg>
+                                </compilerArgs>
+                            </configuration>
+                        </plugin>
+                    </plugins>
+                </pluginManagement>
+            </build>
+        </profile>
         <profile>
             <id>checks</id>
             <build>
