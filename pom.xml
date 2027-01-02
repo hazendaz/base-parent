@@ -2019,11 +2019,11 @@
                         <executions>
                             <execution>
                                 <id>forbidden-apis</id>
-                                <phase>verify</phase>
                                 <goals>
                                     <goal>check</goal>
                                     <goal>testCheck</goal>
                                 </goals>
+                                <phase>verify</phase>
                             </execution>
                         </executions>
                     </plugin>
