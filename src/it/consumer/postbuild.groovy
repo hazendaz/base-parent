@@ -21,7 +21,7 @@ artifacts.each { suffix, entry ->
     def archive = new File(main.parentFile, main.name.replace('.jar', suffix + '.jar'))
     new ZipFile(archive).withCloseable { zip ->
         assert zip.getEntry(entry)
-        for (name in ['LICENSE.txt', 'NOTICE.txt']) {
+        for (name in ['LICENSE', 'NOTICE']) {
             def resource = zip.getEntry("META-INF/$name")
             assert resource : "Missing $name in $archive"
             assert zip.getInputStream(resource).getText('UTF-8') == new File(basedir, name).getText('UTF-8')
