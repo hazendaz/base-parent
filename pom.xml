@@ -1631,7 +1631,7 @@
                     <artifactId>kotlin-maven-plugin</artifactId>
                     <version>${kotlin.plugin}</version>
                     <configuration>
-                        <jvmTarget>${java.release.version</jvmTarget>
+                        <jvmTarget>${java.release.version}</jvmTarget>
                         <javaParameters>true</javaParameters>
                     </configuration>
                 </plugin>
