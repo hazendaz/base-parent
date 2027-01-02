@@ -457,6 +457,10 @@
                             <includes>
                                 <include>**/*.java</include>
                             </includes>
+                            <excludes>
+                                <exclude>**/node_modules/**</exclude>
+                                <exclude>**/target/**</exclude>
+                            </excludes>
                             <expandWildcardImports />
                             <removeUnusedImports />
                             <trimTrailingWhitespace />
