@@ -85,7 +85,13 @@ Checker Framework suppresses its three uninitialized-field diagnostics globally 
 filter them by injection annotation. Outside NullAway's scope, missing field initialization therefore
 goes unchecked. Nullable dereferences are still checked.
 
-`checks` - Runs checkstyles, pmd, findbugs, jacoco, and nvd dependency scan.
+`checks` - Runs Checkstyle, PMD, SpotBugs, JaCoCo, forbidden-apis and the NVD dependency scan.
+
+Run `./mvnw verify -Pchecks` to check compiled main and test classes with
+[forbidden-apis](https://github.com/policeman-tools/forbidden-apis/wiki/MavenUsage).
+The `jdk-unsafe` and `jdk-non-portable` signatures fail the build on calls such as
+`String.toLowerCase()` that depend on the default locale and on uses of internal JDK APIs.
+For locale-independent identifiers, use `String.toLowerCase(Locale.ROOT)`.
 
 `compression` - Runs compression against all contained html, css, and javascript.  Requires existence of compression.xml
 file to activate.
@@ -141,6 +147,7 @@ Majority of plugins will perform on their own.  All managed plugins are listed h
 - cyclonedx-maven-plugin
 - dependency-check-maven
 - find-and-replace-maven-plugin
+- forbiddenapis
 - formatter-maven-plugin
 - frontend-maven-plugin
 - git-commit-id-maven-plugin

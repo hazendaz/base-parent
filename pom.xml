@@ -225,6 +225,7 @@
         <enforcer.plugin>3.8.0</enforcer.plugin>
         <failsafe.plugin>3.6.1</failsafe.plugin>
         <find-and-replace.plugin>1.2.0</find-and-replace.plugin>
+        <forbiddenapis.plugin>3.11</forbiddenapis.plugin>
         <formatter.plugin>2.29.0</formatter.plugin>
         <frontend.plugin>2.0.2</frontend.plugin>
         <git-commit.plugin>10.1.0</git-commit.plugin>
@@ -659,6 +660,17 @@
                         <gitDescribe>
                             <always>true</always>
                         </gitDescribe>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>de.thetaphi</groupId>
+                    <artifactId>forbiddenapis</artifactId>
+                    <version>${forbiddenapis.plugin}</version>
+                    <configuration>
+                        <bundledSignatures>
+                            <bundledSignature>jdk-unsafe</bundledSignature>
+                            <bundledSignature>jdk-non-portable</bundledSignature>
+                        </bundledSignatures>
                     </configuration>
                 </plugin>
                 <plugin>
@@ -1997,6 +2009,20 @@
             <id>checks</id>
             <build>
                 <plugins>
+                    <plugin>
+                        <groupId>de.thetaphi</groupId>
+                        <artifactId>forbiddenapis</artifactId>
+                        <executions>
+                            <execution>
+                                <id>forbidden-apis</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>check</goal>
+                                    <goal>testCheck</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
                     <!-- Reporting Plugins -->
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
