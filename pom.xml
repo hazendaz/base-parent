@@ -988,7 +988,7 @@
                             <compilerArg>-XDaddTypeAnnotationsToSymbol=true</compilerArg>
                             <compilerArg>-XDcompilePolicy=simple</compilerArg>
                             <compilerArg>--should-stop=ifError=FLOW</compilerArg>
-                            <compilerArg>-Xplugin:ErrorProne ${error-prone.failOnViolations} ${error-prone.skipGeneratedCode} -Xep:NullAway:WARN ${nullaway.scope} -XepOpt:NullAway:ExcludedFieldAnnotations=${nullaway.injectedFields}</compilerArg>
+                            <compilerArg>-Xplugin:ErrorProne ${error-prone.failOnViolations} ${error-prone.skipGeneratedCode} -Xep:NotJavadoc:OFF -Xep:NullAway:WARN ${nullaway.scope} -XepOpt:NullAway:ExcludedFieldAnnotations=${nullaway.injectedFields}</compilerArg>
 
                             <!-- Error Prone Needs -->
                             <compilerArg>-J--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED</compilerArg>
